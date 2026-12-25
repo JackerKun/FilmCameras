@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f2ec">
+  <meta name="description" content="按画幅、品牌和机型查阅胶片相机、技术参数与胶卷档案。">
+  <title>胶片标本室 · Film &amp; Camera</title>
+  <link rel="stylesheet" href="./css/museum.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#home" aria-label="Film &amp; Camera 首页">
+        <span class="film-mark" aria-hidden="true"></span>
+        <span class="wordmark-name">Film &amp; Camera</span>
+      </a>
+      <div class="header-controls">
+        <nav class="top-nav" aria-label="馆藏目录">
+          <a href="#home" id="home-nav"><span class="nav-icon nav-home" aria-hidden="true"></span>首页</a>
+          <a href="#cameras" data-hall="cameras"><span class="nav-icon nav-cameras" aria-hidden="true"></span>相机</a>
+          <a href="#films" data-hall="films"><span class="nav-icon nav-films" aria-hidden="true"></span>胶卷</a>
+          <a href="#compare" id="header-compare" class="compare-nav compare-empty"><span class="nav-icon nav-compare" aria-hidden="true"></span>对比 <span id="compare-count" aria-hidden="true" hidden>0</span></a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换深色主题" title="切换深色主题" hidden>
+          <span class="theme-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="shell home" aria-labelledby="home-title">
+      <h1 id="home-title">胶片标本室</h1>
+      <div class="home-lead">
+        <section id="feature" class="feature" aria-label="馆藏轮播">
+          <div class="feature-copy">
+            <p id="feature-spec" class="feature-spec">120 / 6×7 / 1998</p>
+            <h2 id="feature-title">Pentax 67II</h2>
+            <a id="feature-link" class="feature-link" href="#exhibit/camera-pentax-67ii">查看档案 <span aria-hidden="true">↗</span></a>
+          </div>
+          <a id="feature-visual" class="feature-visual" href="#exhibit/camera-pentax-67ii" aria-label="查看 Pentax 67II 档案">
+            <img id="feature-image" width="520" height="441" src="./assets/exhibits/camera-cutouts/pentax-67ii-front.webp" alt="">
+          </a>
+          <div id="feature-controls" class="feature-controls" role="group" aria-label="轮播控制" hidden>
+            <div class="feature-strip" id="feature-strip" role="group" aria-label="快速选择展品"></div>
+            <div class="feature-buttons">
+              <div class="feature-switch">
+                <button id="feature-prev" type="button" aria-label="上一张" title="上一张">‹</button>
+                <span id="feature-index" class="feature-index"></span>
+                <button id="feature-next" type="button" aria-label="下一张" title="下一张">›</button>
+              </div>
+              <button id="feature-play" class="feature-play" type="button" aria-label="暂停轮播" title="暂停轮播"></button>
+            </div>
+          </div>
+          <p class="sr-only" id="feature-announcement" aria-live="polite"></p>
+        </section>
+
+        <div class="home-directory" aria-label="馆藏入口">
+          <a class="directory-card directory-camera" href="#cameras">
+            <strong>相机</strong>
+            <span id="home-camera-count"></span>
+            <img src="./assets/exhibits/camera-cutouts/canon-ae1-front.webp" width="520" height="350" alt="">
+            <span class="directory-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="directory-card directory-film" href="#films">
+            <strong>胶卷</strong>
+            <span id="home-film-count"></span>
+            <img src="./assets/exhibits/film-cassettes/portra400.webp" width="520" height="520" alt="">
+            <span class="directory-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+      <section id="home-classics" class="home-classics" aria-labelledby="home-classics-title" hidden>
+        <h2 id="home-classics-title">经典机型</h2>
+        <div id="classics-grid" class="grid"></div>
+      </section>
+    </section>
+
+    <div id="browse" hidden>
+      <section class="shell archive" id="collection" aria-labelledby="collection-title">
+        <div class="archive-heading">
+          <h1 id="collection-title">胶片相机</h1>
+          <p id="collection-totals"></p>
+        </div>
+
+        <div id="filters" class="filter-shell" hidden>
+          <div class="filter-search-row">
+            <label class="search-control">
+              <span class="search-icon" aria-hidden="true"></span>
+              <span class="sr-only">搜索馆藏</span>
+              <input id="query" type="search" placeholder="搜索品牌、型号或参数" enterkeyhint="search" autocomplete="off">
+            </label>
+            <div id="format-chips" class="format-chips" role="group" aria-label="胶片规格"></div>
+          </div>
+          <div class="filter-options">
+            <label class="select-control"><span class="sr-only">品牌</span><select id="brand"></select></label>
+            <label class="select-control"><span class="sr-only">展品类型</span><select id="type"></select></label>
+            <label class="select-control sort-select"><span class="sr-only">排序</span><select id="sort"></select></label>
+          </div>
+        </div>
+        <div class="results-bar" id="results-bar">
+          <p id="status" role="status">正在加载馆藏。</p>
+          <button type="button" class="line-button" id="reset" hidden>清除筛选</button>
+        </div>
+        <div id="grid" class="grid"></div>
+        <div class="more-row"><button id="more" class="secondary-button" type="button" hidden>继续浏览</button></div>
+        <noscript><p>请启用 JavaScript 来浏览馆藏。</p></noscript>
+      </section>
+    </div>
+
+    <article id="exhibit" class="shell exhibit" hidden aria-labelledby="exhibit-title"></article>
+    <section id="compare" class="shell compare-page" hidden aria-labelledby="compare-title"></section>
+    <aside class="compare-dock" id="compare-dock" aria-label="机型对比" hidden>
+      <span id="compare-dock-count" role="status"></span>
+      <a href="#compare" class="primary-link">查看对比 <span aria-hidden="true">↗</span></a>
+    </aside>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <div class="shell"><span>Film &amp; Camera</span><span>胶片相机与胶卷档案</span></div>
+  </footer>
+
+  <template id="card-template">
+    <article class="card">
+      <a class="card-link">
+        <figure class="card-media">
+          <span class="card-spec"></span>
+          <img alt="">
+        </figure>
+        <div class="card-copy">
+          <h3></h3>
+          <span class="card-type"></span>
+        </div>
+      </a>
+      <button type="button" class="card-compare" aria-pressed="false" title="加入对比" hidden></button>
+    </article>
+  </template>
+
+  <script defer src="./data/catalog.js"></script>
+  <script defer src="./js/museum.js"></script>
+</body>
+</html>
